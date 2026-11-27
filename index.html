@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeWorld — Правила сервера</title>
+<meta name="description" content="Правила Minecraft-сервера PrimeWorld: общие положения, чат, PvP, читы, донат и наказания.">
+<style>
+  :root{
+    --bg-1:#050a14;
+    --bg-2:#0a1526;
+    --bg-3:#0f2138;
+    --ice:#8fdcff;
+    --ice-2:#5fb8e6;
+    --frost:#cfe8ff;
+    --violet:#b6a8ff;
+    --text:#e8f1ff;
+    --muted:#9db0c9;
+    --line:rgba(150,200,255,.16);
+    --glass:rgba(16,32,54,.55);
+    --glass-2:rgba(20,40,66,.38);
+    --danger:#ff8e9e;
+    --radius:18px;
+    --shadow:0 20px 50px rgba(0,10,25,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100%;
+    font-family:"Segoe UI","Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(95,184,230,.22), transparent 60%),
+      radial-gradient(900px 600px at 85% 0%, rgba(182,168,255,.18), transparent 55%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+    background-attachment:fixed;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(60% 40% at 50% 0%, rgba(143,220,255,.12), transparent 70%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 1px, transparent 1px 140px);
+    pointer-events:none;
+    z-index:0;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .page{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+  /* ── header ── */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    background:linear-gradient(180deg, rgba(5,12,22,.86), rgba(5,12,22,.55));
+    border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;font-size:19px;text-decoration:none;color:var(--text)}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:conic-gradient(from 210deg,#8fdcff,#b6a8ff,#5fb8e6,#8fdcff);
+    box-shadow:0 0 22px rgba(143,220,255,.45), inset 0 0 12px rgba(255,255,255,.35);
+    display:grid;place-items:center;color:#04121f;font-size:16px;font-weight:900;
+  }
+  .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:10px;
+    transition:.2s;border:1px solid transparent
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(143,220,255,.08);border-color:var(--line)}
+  .nav-links a.cta{color:#04121f;background:linear-gradient(120deg,#8fdcff,#b6a8ff);font-weight:700}
+  .nav-links a.cta:hover{filter:brightness(1.08);color:#04121f}
+
+  /* ── hero ── */
+  .hero{padding:64px 0 26px;position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ice);background:rgba(143,220,255,.09);border:1px solid var(--line);padding:7px 14px;border-radius:999px
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice)}
+  h1{
+    margin:20px 0 14px;font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.02em;font-weight:800;
+    background:linear-gradient(120deg,#ffffff 0%,#cfe8ff 45%,#9ad6ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{max-width:660px;color:var(--muted);font-size:clamp(15px,1.6vw,18px);margin:0 0 26px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:650;
+    text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(143,220,255,.08);color:var(--text);
+    transition:.2s
+  }
+  .btn:hover{background:rgba(143,220,255,.16);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(120deg,#8fdcff,#b6a8ff);color:#04121f;border-color:transparent;box-shadow:0 10px 30px rgba(143,220,255,.25)}
+  .btn.primary:hover{filter:brightness(1.07);color:#04121f}
+  .meta-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:13px}
+  .meta-row b{color:var(--frost);font-weight:600}
+
+  /* ── search ── */
+  .search-wrap{position:relative;margin:26px 0 6px;max-width:520px}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+  #search{
+    width:100%;padding:13px 16px 13px 42px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(8,18,32,.75);color:var(--text);font-size:14px;outline:none;transition:.2s
+  }
+  #search::placeholder{color:#7e93ad}
+  #search:focus{border-color:rgba(143,220,255,.55);box-shadow:0 0 0 4px rgba(143,220,255,.1)}
+  .search-hint{margin:8px 0 0;font-size:12px;color:var(--muted);min-height:16px}
+
+  /* ── layout ── */
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;margin-top:36px;align-items:start}
+  .toc{position:sticky;top:86px}
+  .toc h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 4px;font-weight:700}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:toc}
+  .toc a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-size:14px;
+    padding:9px 12px;border-radius:10px;border-left:2px solid transparent;transition:.18s
+  }
+  .toc a:hover{color:var(--text);background:rgba(143,220,255,.06)}
+  .toc a.active{color:var(--frost);background:rgba(143,220,255,.1);border-left-color:var(--ice)}
+  .toc .num{font-variant-numeric:tabular-nums;color:#5f7794;font-size:12px;min-width:16px}
+  .toc a.active .num{color:var(--ice)}
+
+  /* ── sections ── */
+  main{display:grid;gap:22px;min-width:0}
+  section{
+    background:linear-gradient(160deg, var(--glass), var(--glass-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;
+    box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    scroll-margin-top:90px;position:relative;overflow:hidden
+  }
+  section::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(120deg, rgba(255,255,255,.06), transparent 35%)
+  }
+  section.hidden{display:none}
+  .s-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .s-num{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;
+    color:#04121f;background:linear-gradient(140deg,#8fdcff,#b6a8ff);box-shadow:0 8px 20px rgba(143,220,255,.25)
+  }
+  h2{margin:0;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em}
+  .rules{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+  .rules li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;color:#dbe8f8;font-size:15px}
+  .rules .rn{color:#6c86a4;font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px}
+  mark{background:rgba(143,220,255,.28);color:#fff;border-radius:4px;padding:0 2px}
+  .note{
+    margin-top:18px;display:flex;gap:12px;align-items:flex-start;
+    border:1px solid rgba(143,220,255,.25);background:rgba(143,220,255,.07);
+    border-radius:14px;padding:14px 16px;font-size:14px;color:#cfe3f7
+  }
+  .note strong{color:var(--frost)}
+  .note.warn{border-color:rgba(255,142,158,.35);background:rgba(255,142,158,.08)}
+  .note.warn strong{color:#ffc2ca}
+
+  /* ── table ── */
+  .table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:rgba(143,220,255,.08);color:var(--frost);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(143,220,255,.05)}
+  td.pun{color:#ffd0d6;font-weight:600}
+
+  /* ── footer ── */
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:26px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px}
+  footer a{color:var(--ice);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .snowline{height:1px;background:linear-gradient(90deg,transparent,rgba(143,220,255,.6),transparent);margin:36px 0 0}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:rgba(10,24,40,.95);border:1px solid rgba(143,220,255,.4);color:var(--frost);
+    padding:11px 18px;border-radius:12px;font-size:13px;transition:.25s;z-index:50
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .shop-card{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .shop-card h2{margin:14px 0 8px}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .toc{position:static;order:-1}
+    .toc ol{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+    section{padding:22px 20px}
+  }
+  @media (max-width:520px){
+    .rules li{grid-template-columns:42px minmax(0,1fr);gap:8px}
+    .hero{padding-top:44px}
+    .nav-links a{padding:7px 9px;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+  <nav class="nav" aria-label="Главная навигация">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">PW</span>
+      <span>PrimeWorld<small>Правила сервера</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#general">Общее</a>
+      <a href="#gameplay">Игра</a>
+      <a href="#pvp">PvP</a>
+      <a href="#donate">Донат</a>
+      <a href="#punish">Наказания</a>
+      <a class="cta" href="#appeal">Апелляция</a>
+    </div>
+  </nav>
+</header>
+
+<div class="page" id="top">
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span>Редакция от 27 ноября 2026</span>
+    <h1>Правила PrimeWorld</h1>
+    <p class="lead">Один свод правил для мира, чата и PvP. Читайте перед первым входом — незнание не освобождает от наказания, но честная игра ценится выше всего.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#punish">Смотреть наказания</a>
+      <a class="btn" data-shop href="https://shop.primeworld3.ru/" rel="noopener">Магазин привилегий</a>
+      <button class="btn" id="copyBtn" type="button">Скопировать ссылку на раздел</button>
+    </div>
+    <div class="meta-row">
+      <span>Версия: <b>2.4 «Зима»</b></span>
+      <span>Разделов: <b>9</b></span>
+      <span>Обновлено: <b>27.11.2026</b></span>
+    </div>
+
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fafd0" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <label for="search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск по правилам</label>
+      <input id="search" type="search" placeholder="Найти правило: читы, спам, дюп, донат…" autocomplete="off">
+      <p class="search-hint" id="hint" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Содержание">
+      <h2>Содержание</h2>
+      <ol>
+        <li><a href="#general" data-toc><span class="num">1</span>Общие положения</a></li>
+        <li><a href="#account" data-toc><span class="num">2</span>Аккаунт и ник</a></li>
+        <li><a href="#chat" data-toc><span class="num">3</span>Чат и общение</a></li>
+        <li><a href="#gameplay" data-toc><span class="num">4</span>Игровой процесс</a></li>
+        <li><a href="#pvp" data-toc><span class="num">5</span>PvP и гриферство</a></li>
+        <li><a href="#build" data-toc><span class="num">6</span>Постройки</a></li>
+        <li><a href="#donate" data-toc><span class="num">7</span>Донат</a></li>
+        <li><a href="#punish" data-toc><span class="num">8</span>Наказания</a></li>
+        <li><a href="#appeal" data-toc><span class="num">9</span>Апелляции</a></li>
+      </ol>
+    </aside>
+
+    <main id="rules">
+      <section id="general">
+        <div class="s-head"><span class="s-num">1</span><h2>Общие положения</h2></div>
+        <ul class="rules">
+          <li><span class="rn">1.1</span><span>Заходя на сервер, вы принимаете эти правила и обязуетесь их соблюдать.</span></li>
+          <li><span class="rn">1.2</span><span>Незнание правил не освобождает от ответственности.</span></li>
+          <li><span class="rn">1.3</span><span>Правила действуют на сервере, в Discord и на сайте PrimeWorld.</span></li>
+          <li><span class="rn">1.4</span><span>Администрация вправе обновлять правила; актуальная версия всегда опубликована на этой странице.</span></li>
+          <li><span class="rn">1.5</span><span>Спорные решения обсуждаются через апелляцию, а не в общем чате.</span></li>
+        </ul>
+        <div class="note"><span aria-hidden="true">❄</span><div><strong>Важно:</strong> правила распространяются и на голосовые каналы, и на личные сообщения внутри сообщества.</div></div>
+      </section>
+
+      <section id="account">
+        <div class="s-head"><span class="s-num">2</span><h2>Аккаунт и ник</h2></div>
+        <ul class="rules">
+          <li><span class="rn">2.1</span><span>Один игрок — один основной аккаунт. Мультиаккаунты для обхода наказаний запрещены.</span></li>
+          <li><span class="rn">2.2</span><span>Ник и скин не должны содержать оскорблений, рекламы, символики ненависти и материалов 18+.</span></li>
+          <li><span class="rn">2.3</span><span>Передача и продажа аккаунта — на ваш риск: администрация не восстанавливает такие аккаунты.</span></li>
+          <li><span class="rn">2.4</span><span>За всё, что происходит на аккаунте, отвечает его владелец.</span></li>
+        </ul>
+      </section>
+
+      <section id="chat">
+        <div class="s-head"><span class="s-num">3</span><h2>Чат и общение</h2></div>
+        <ul class="rules">
+          <li><span class="rn">3.1</span><span>Запрещены оскорбления, травля, угрозы и разжигание ненависти по любому признаку.</span></li>
+          <li><span class="rn">3.2</span><span>Без спама, капса, флуда и рекламы других серверов.</span></li>
+          <li><span class="rn">3.3</span><span>Запрещены обман и мошенничество, в том числе «разводы» на предметы.</span></li>
+          <li><span class="rn">3.4</span><span>Нельзя публиковать чужие личные данные без согласия.</span></li>
+          <li><span class="rn">3.5</span><span>Политика и религия — не темы для общего чата.</span></li>
+          <li><span class="rn">3.6</span><span>Основной язык общения — русский. Мат допустим в меру, без агрессии в адрес игроков.</span></li>
+        </ul>
+        <div class="note warn"><span aria-hidden="true">⚠</span><div><strong>Штраф:</strong> оскорбление в чате — мут от 1 часа, реклама другого сервера — блокировка от 30 дней.</div></div>
+      </section>
+
+      <section id="gameplay">
+        <div class="s-head"><span class="s-num">4</span><h2>Игровой процесс</h2></div>
+        <ul class="rules">
+          <li><span class="rn">4.1</span><span>Запрещены читы и стороннее ПО: killaura, fly, x-ray, autoclicker, reach, fastplace и аналоги.</span></li>
+          <li><span class="rn">4.2</span><span>Запрещены макросы и скрипты, дающие преимущество над другими игроками.</span></li>
+          <li><span class="rn">4.3</span><span>Дюп предметов и использование багов запрещены. Найденный баг — в поддержку, за это платим бонусом.</span></li>
+          <li><span class="rn">4.4</span><span>Запрещены лаг-машины, «умные» фермы и механизмы, нагружающие сервер.</span></li>
+          <li><span class="rn">4.5</span><span>Торговля игровыми ценностями за реальные деньги вне официального магазина запрещена.</span></li>
+        </ul>
+        <div class="note"><span aria-hidden="true">❄</span><div><strong>Совет:</strong> сообщение о баге через тикет сохраняет награду и снимает подозрения в багоюзе.</div></div>
+      </section>
+
+      <section id="pvp">
+        <div class="s-head"><span class="s-num">5</span><h2>PvP и гриферство</h2></div>
+        <ul class="rules">
+          <li><span class="rn">5.1</span><span>PvP разрешено в открытом мире и на аренах. Спавн и зоны ивентов — мирные, если не объявлено иное.</span></li>
+          <li><span class="rn">5.2</span><span>Запрещены ловушки у спавна и блокировка единственного выхода с арены.</span></li>
+          <li><span class="rn">5.3</span><span>Гриферство построек вне привата разрешено — это хардкор. Заливать лавой и застраивать чужие приваты нельзя.</span></li>
+          <li><span class="rn">5.4</span><span>Запрещены спавн-килл и убийство своих в клане без объявленной войны.</span></li>
+          <li><span class="rn">5.5</span><span>Обман в сделках и «кидок» после договорённости наказывается как скам.</span></li>
+        </ul>
+        <div class="note warn"><span aria-hidden="true">⚠</span><div><strong>Штраф:</strong> спавн-килл — бан от 3 дней, скам — от 14 дней с конфискацией полученного.</div></div>
+      </section>
+
+      <section id="build">
+        <div class="s-head"><span class="s-num">6</span><h2>Постройки и территория</h2></div>
+        <ul class="rules">
+          <li><span class="rn">6.1</span><span>Строить вплотную к чужому привату — только с разрешения владельца.</span></li>
+          <li><span class="rn">6.2</span><span>Запрещено уродовать ландшафт у спавна и на общественных аренах.</span></li>
+          <li><span class="rn">6.3</span><span>Автоматические фермы допускаются с разумной нагрузкой; при лагах администрация может потребовать переделать механизм.</span></li>
+          <li><span class="rn">6.4</span><span>Запрещены постройки, скрывающие читы и облегчающие багоюз.</span></li>
+        </ul>
+      </section>
+
+      <section id="donate">
+        <div class="s-head"><span class="s-num">7</span><h2>Донат</h2></div>
+        <ul class="rules">
+          <li><span class="rn">7.1</span><span>Донат — добровольная поддержка сервера. Возврат средств — по оферте и законодательству РФ.</span></li>
+          <li><span class="rn">7.2</span><span>Привилегия не даёт права нарушать правила и не отменяет наказаний.</span></li>
+          <li><span class="rn">7.3</span><span>Покупки — только через официальный магазин. Переводы «напрямую» не защищены.</span></li>
+          <li><span class="rn">7.4</span><span>Обмен, продажа и передача привилегий третьим лицам запрещены.</span></li>
+        </ul>
+      </section>
+
+      <section id="punish">
+        <div class="s-head"><span class="s-num">8</span><h2>Наказания</h2></div>
+        <p style="color:var(--muted);margin:8px 0 0">Сроки — базовые. При рецидиве наказание усиливается, при сотрудничестве — может быть снижено.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Нарушение</th><th>Наказание</th><th>Срок</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Оскорбление игрока</td><td class="pun">Мут</td><td>1 час</td></tr>
+              <tr><td>Спам, флуд, капс</td><td class="pun">Мут</td><td>30 минут</td></tr>
+              <tr><td>Реклама другого сервера</td><td class="pun">Бан</td><td>30 дней</td></tr>
+              <tr><td>Читы и запрещённое ПО</td><td class="pun">Бан</td><td>90 дней</td></tr>
+              <tr><td>Дюп предметов</td><td class="pun">Бан + вайп</td><td>30 дней</td></tr>
+              <tr><td>Использование багов</td><td class="pun">Бан</td><td>7 дней</td></tr>
+              <tr><td>Скам / обман в сделке</td><td class="pun">Бан</td><td>14 дней</td></tr>
+              <tr><td>Спавн-килл</td><td class="pun">Бан</td><td>3 дня</td></tr>
+              <tr><td>Обход блокировки</td><td class="pun">Перманентный бан</td><td>бессрочно</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><span aria-hidden="true">❄</span><div><strong>Правки:</strong> окончательный срок определяет модератор с учётом контекста и доказательств.</div></div>
+      </section>
+
+      <section id="appeal">
+        <div class="s-head"><span class="s-num">9</span><h2>Апелляции и жалобы</h2></div>
+        <ul class="rules">
+          <li><span class="rn">9.1</span><span>Жалоба подаётся через тикет в Discord: ник, время, описание, скриншот или запись.</span></li>
+          <li><span class="rn">9.2</span><span>Срок рассмотрения — до 48 часов. Решение приходит в тот же тикет.</span></li>
+          <li><span class="rn">9.3</span><span>Повторная апелляция по тому же случаю рассматривается только при новых доказательствах.</span></li>
+        </ul>
+        <div class="note"><span aria-hidden="true">❄</span><div><strong>Контакты:</strong> Discord-сервер PrimeWorld, раздел <em>#поддержка</em>. Не пишите администрации в личку — такие обращения теряются.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <section id="shop" style="margin-top:22px">
+    <div class="shop-card">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Официальный магазин</span>
+        <h2>Привилегии PrimeWorld на MyDonate</h2>
+        <p style="color:var(--muted);margin:0;max-width:560px">Покупки — только через наш магазин на MyDonate. Привилегия выдаётся автоматически после оплаты и не отменяет правил сервера: читы, гриферство и нарушения чата наказываются одинаково для всех.</p>
+      </div>
+      <a class="btn primary" data-shop href="https://shop.primeworld3.ru/" rel="noopener">Открыть магазин →</a>
+    </div>
+  </section>
+
+  <div class="snowline" role="presentation"></div>
+  <footer>
+    <span>© 2026 PrimeWorld. Играйте честно.</span>
+    <span><a href="#top">Наверх ↑</a> · <a href="#appeal">Апелляция</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("snow");
+  var ctx = canvas.getContext("2d");
+  var flakes = [];
+  var width = 0, height = 0, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed() {
+    var count = Math.max(40, Math.min(180, Math.round(width / 9)));
+    flakes = [];
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.8 + Math.random() * 2.4,
+        vy: 0.25 + Math.random() * 0.9,
+        vx: -0.25 + Math.random() * 0.5,
+        a: 0.25 + Math.random() * 0.55
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(220,240,255," + f.a + ")";
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  var last = timeOrZero();
+  function timeOrZero() { return typeof performance !== "undefined" ? performance.now() : Date.now(); }
+
+  function frame(now) {
+    var dt = Math.min(64, now - last);
+    last = now;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt / 16;
+      f.x += f.vx * dt / 16 + Math.sin((f.y + i * 13) / 90) * 0.25;
+      if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
+      if (f.x < -6) { f.x = width + 6; }
+      if (f.x > width + 6) { f.x = -6; }
+    }
+    draw();
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  resize();
+  draw();
+  window.addEventListener("resize", resize);
+  if (!reduce) requestAnimationFrame(frame);
+
+  // адрес магазина MyDonate — замените на ссылку своего магазина
+  var SHOP_URL = "https://shop.primeworld3.ru/";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-shop]"), function (link) {
+    link.href = SHOP_URL;
+  });
+
+  // поиск
+  var search = document.getElementById("search");
+  var hint = document.getElementById("hint");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+
+  search.addEventListener("input", function () {
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    sections.forEach(function (section) {
+      section.querySelectorAll("mark").forEach(function (m) {
+        m.replaceWith(document.createTextNode(m.textContent));
+      });
+      if (!q) { section.classList.remove("hidden"); shown++; return; }
+      var hit = section.textContent.toLowerCase().indexOf(q) !== -1;
+      section.classList.toggle("hidden", !hit);
+      if (hit) { shown++; highlight(section, q); }
+    });
+    hint.textContent = q ? ("Найдено разделов: " + shown) : "";
+  });
+
+  function highlight(root, q) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) {
+      var node = walker.currentNode;
+      if (node.parentNode && node.parentNode.nodeName !== "MARK" && node.nodeValue.toLowerCase().indexOf(q) !== -1) {
+        nodes.push(node);
+      }
+    }
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var lower = text.toLowerCase();
+      var index = lower.indexOf(q);
+      if (index === -1) return;
+      var fragment = document.createDocumentFragment();
+      fragment.appendChild(document.createTextNode(text.slice(0, index)));
+      var mark = document.createElement("mark");
+      mark.textContent = text.slice(index, index + q.length);
+      fragment.appendChild(mark);
+      fragment.appendChild(document.createTextNode(text.slice(index + q.length)));
+      node.parentNode.replaceChild(fragment, node);
+    });
+  }
+
+  // активное оглавление
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("[data-toc]"));
+  if ("IntersectionObserver" in window) {
+    var map = {};
+    tocLinks.forEach(function (link) { map[link.getAttribute("href").slice(1)] = link; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = map[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          tocLinks.forEach(function (l) { l.classList.remove("active"); });
+          link.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  // копирование ссылки
+  var copyBtn = document.getElementById("copyBtn");
+  var toast = document.getElementById("toast");
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+  copyBtn.addEventListener("click", function () {
+    var url = window.location.href.split("#")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast("Ссылка скопирована");
+      }).catch(function () {
+        showToast("Скопируйте адрес из строки браузера");
+      });
+    } else {
+      showToast("Скопируйте адрес из строки браузера");
+    }
+  });
+})();
+</script>
+</body>
+</html>
